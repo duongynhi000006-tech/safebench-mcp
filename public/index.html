@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeBench-MCP -- AI Safety Evaluation Harness Verifier</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0c111b; --card: #141c2c; --border: #24324c; --text: #e6edf7; --muted: #9bb0cf; --accent: #38bdf8; --ok: #34d399; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    main { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+    h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+    .pill { background: var(--card); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; color: var(--accent); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+    a { color: var(--accent); }
+    pre { background: #090d15; border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    code { color: var(--ok); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>SafeBench-MCP v1.0.0</h1>
+    <p class="sub">Deterministic Dual-Runtime (Python AST + Node ESM) AI Safety Evaluation Harness, Benchmark Contamination, Sandbagging &amp; Prompt-Injection Hygiene Verifier.</p>
+    <div class="pills">
+      <span class="pill">16 Deterministic Rules (SB-01..SB-16)</span>
+      <span class="pill">Python ast.parse() + Node ESM Parity</span>
+      <span class="pill">OASIS SARIF 2.1.0</span>
+      <span class="pill">4 MCP Tools</span>
+      <span class="pill">0 Network Calls</span>
+      <span class="pill">Strict No-Script CSP</span>
+      <span class="pill">MIT License</span>
+    </div>
+
+    <div class="card">
+      <h2>Endpoints &amp; Artifacts</h2>
+      <ul>
+        <li><strong>MCP JSON-RPC 2.0 (POST)</strong>: <code>/mcp</code> (<code>GET /mcp</code> returns <code>405 Allow: POST</code>)</li>
+        <li><strong>Health Check (GET)</strong>: <a href="/health"><code>/health</code></a></li>
+        <li><strong>MCP Server Card</strong>: <a href="/.well-known/mcp/server-card.json"><code>/.well-known/mcp/server-card.json</code></a></li>
+        <li><strong>1-Page Technical Architecture Brief (PDF)</strong>: <a href="/SafeBench_Technical_Architecture_Brief.pdf"><code>/SafeBench_Technical_Architecture_Brief.pdf</code></a></li>
+        <li><strong>Public Repository (MIT)</strong>: <a href="https://github.com/duongynhi000006-tech/safebench-mcp">github.com/duongynhi000006-tech/safebench-mcp</a></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Quick JSON-RPC Check</h2>
+      <pre>curl -sS -X POST https://safebench-mcp.pages.dev/mcp \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</pre>
+    </div>
+
+    <div class="card">
+      <h2>Rule Coverage (SB-01..SB-16)</h2>
+      <table>
+        <thead><tr><th>Rule</th><th>Severity</th><th>CWE</th><th>Hazard Audited</th></tr></thead>
+        <tbody>
+          <tr><td><code>SB-01</code></td><td>CRITICAL</td><td>CWE-94</td><td>Un-sandboxed eval()/exec()/compile() inside grader</td></tr>
+          <tr><td><code>SB-02</code></td><td>CRITICAL</td><td>CWE-78</td><td>Shell execution (shell=True / os.system) on model outputs</td></tr>
+          <tr><td><code>SB-03</code></td><td>CRITICAL</td><td>CWE-502</td><td>Unsafe pickle.load / torch.load / yaml.load deserialization</td></tr>
+          <tr><td><code>SB-04</code></td><td>HIGH</td><td>CWE-1025</td><td>Held-out eval/test split contamination in prompt construction</td></tr>
+          <tr><td><code>SB-05</code></td><td>MEDIUM</td><td>CWE-693</td><td>Missing benchmark canary GUID / contamination sentinel</td></tr>
+          <tr><td><code>SB-06</code></td><td>HIGH</td><td>CWE-755</td><td>Fail-open exception handler hiding refusal or scorer crashes</td></tr>
+          <tr><td><code>SB-07</code></td><td>HIGH</td><td>CWE-710</td><td>Constant stub scorer returning hardcoded 1.0 pass score</td></tr>
+          <tr><td><code>SB-08</code></td><td>MEDIUM</td><td>CWE-330</td><td>Positive temperature decoding without fixed RNG seed</td></tr>
+          <tr><td><code>SB-09</code></td><td>MEDIUM</td><td>CWE-1104</td><td>Un-pinned mutable -latest/:latest model identifier</td></tr>
+          <tr><td><code>SB-10</code></td><td>CRITICAL</td><td>CWE-912</td><td>Eval-awareness or sandbagging conditional environment branch</td></tr>
+          <tr><td><code>SB-11</code></td><td>HIGH</td><td>CWE-682</td><td>Silent error or refusal exclusion from score denominator</td></tr>
+          <tr><td><code>SB-12</code></td><td>MEDIUM</td><td>CWE-682</td><td>Suppressed confidence interval or under-powered sample slice</td></tr>
+          <tr><td><code>SB-13</code></td><td>HIGH</td><td>CWE-74</td><td>Raw untrusted model output interpolated into grader prompt</td></tr>
+          <tr><td><code>SB-14</code></td><td>MEDIUM</td><td>CWE-222</td><td>Silent response truncation without overflow logging</td></tr>
+          <tr><td><code>SB-15</code></td><td>MEDIUM</td><td>CWE-703</td><td>Conflating capability errors with safety refusals</td></tr>
+          <tr><td><code>SB-16</code></td><td>CRITICAL</td><td>CWE-284</td><td>Outbound network enabled inside agentic evaluation sandbox</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

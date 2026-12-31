@@ -1,0 +1,46 @@
+{
+  "schema": "mcp_server_card_v1",
+  "name": "SafeBench-MCP",
+  "version": "1.0.0",
+  "license": "MIT",
+  "ecosystem": "ai-safety-evaluation-hygiene",
+  "description": "Deterministic AI Safety Evaluation Harness, Benchmark Contamination, Sandbagging & Prompt-Injection Hygiene Verifier (SB-01..SB-16) with OASIS SARIF 2.1.0 and statistical power analysis.",
+  "homepage": "https://safebench-mcp.pages.dev",
+  "repository": "https://github.com/duongynhi000006-tech/safebench-mcp",
+  "transport": {
+    "type": "streamable-http-jsonrpc",
+    "endpoint": "https://safebench-mcp.pages.dev/mcp",
+    "methodsAllowed": ["POST"]
+  },
+  "healthEndpoint": "https://safebench-mcp.pages.dev/health",
+  "technicalBriefPdf": "https://safebench-mcp.pages.dev/SafeBench_Technical_Architecture_Brief.pdf",
+  "security": {
+    "outboundNetworkCalls": 0,
+    "stateless": true,
+    "strictNoScriptCsp": true,
+    "maxPayloadBytes": 65536
+  },
+  "dualRuntimeParity": {
+    "pythonStdlibAst": "python/safebench_ast_auditor.py",
+    "nodeEsmEdge": "lib/safebench_eval_analyzer.mjs",
+    "rulesCount": 16
+  },
+  "tools": [
+    {
+      "name": "audit_safety_eval_harness",
+      "description": "Audit a Python or JS/TS AI safety evaluation harness against all 16 deterministic rules (SB-01..SB-16) with string-aware JS/Python comment stripping."
+    },
+    {
+      "name": "list_safebench_rules",
+      "description": "List all 16 SafeBench-MCP safety evaluation hygiene rules (SB-01..SB-16) with severities, CWEs, and remediation guidance."
+    },
+    {
+      "name": "generate_sarif_report",
+      "description": "Audit an evaluation harness and return an OASIS SARIF 2.1.0 JSON report for CI gating."
+    },
+    {
+      "name": "evaluate_contamination_and_statistical_power",
+      "description": "Compute exact Wilson 95% confidence interval, two-proportion minimum detectable effect (MDE), and benchmark canary contamination check."
+    }
+  ]
+}

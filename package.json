@@ -1,0 +1,22 @@
+{
+  "name": "safebench-mcp",
+  "version": "1.0.0",
+  "description": "Dual-runtime (Python AST + Node ESM) deterministic AI Safety Evaluation Harness, Benchmark Contamination, Sandbagging & Prompt-Injection Hygiene Verifier with OASIS SARIF 2.1.0 and MCP Server.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nguyen Quang Huy <duongynhi000005@gmail.com>",
+  "homepage": "https://safebench-mcp.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duongynhi000006-tech/safebench-mcp"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "self-test": "node scripts/safebench_cli.mjs --self-test",
+    "verify-stage": "node scripts/safebench_cli.mjs --verify-stage",
+    "test": "node --test tests/test_safebench_clean_public.mjs"
+  },
+  "dependencies": {}
+}

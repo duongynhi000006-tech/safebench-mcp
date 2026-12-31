@@ -1,0 +1,105 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 8104 >>
+stream
+0.07 0.13 0.24 rg 0 712 612 80 re f
+0.22 0.74 0.97 rg 0 708 612 4 re f
+BT 1 1 1 rg /F2 17.5 Tf 40 760 Td (SafeBench-MCP v1.0.0 -- Technical Architecture Brief) Tj ET
+BT 0.78 0.87 0.96 rg /F1 9.5 Tf 40 740 Td (Dual-Runtime AI Safety Evaluation Harness Verifier | MIT Open Source | Zero External Dependencies) Tj ET
+BT 0.65 0.78 0.92 rg /F1 8.5 Tf 40 723 Td (Repo: github.com/duongynhi000006-tech/safebench-mcp  |  MCP: safebench-mcp.pages.dev/mcp  |  Vietnam \(Solo PI\)) Tj ET
+0.94 0.96 0.99 rg 40 650 126 46 re f
+0.80 0.85 0.92 RG 0.8 w 40 650 126 46 re S
+BT 0.07 0.13 0.24 rg /F2 11.5 Tf 50 676 Td (16 RULES) Tj ET
+BT 0.28 0.36 0.48 rg /F1 8 Tf 50 660 Td (SB-01..SB-16 Parity) Tj ET
+0.94 0.96 0.99 rg 176 650 126 46 re f
+0.80 0.85 0.92 RG 0.8 w 176 650 126 46 re S
+BT 0.07 0.13 0.24 rg /F2 11.5 Tf 186 676 Td (DUAL ENGINE) Tj ET
+BT 0.28 0.36 0.48 rg /F1 8 Tf 186 660 Td (Python AST + Node MCP) Tj ET
+0.94 0.96 0.99 rg 312 650 126 46 re f
+0.80 0.85 0.92 RG 0.8 w 312 650 126 46 re S
+BT 0.07 0.13 0.24 rg /F2 11.5 Tf 322 676 Td ($14,500) Tj ET
+BT 0.28 0.36 0.48 rg /F1 8 Tf 322 660 Td (100% Direct Expenses) Tj ET
+0.94 0.96 0.99 rg 448 650 126 46 re f
+0.80 0.85 0.92 RG 0.8 w 448 650 126 46 re S
+BT 0.07 0.13 0.24 rg /F2 11.5 Tf 458 676 Td ($0 STIPEND) Tj ET
+BT 0.28 0.36 0.48 rg /F1 8 Tf 458 660 Td (Compute + API + Audit) Tj ET
+BT 0.07 0.13 0.24 rg /F2 10.6 Tf 40 630 Td (1. Problem Statement -- Why AI Safety Evaluation Harnesses Fail Silently) Tj ET
+0.82 0.86 0.92 RG 0.6 w 40 626 m 572 626 l S
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 40 614.5 Td (Frontier AI safety decisions rely on automated eval suites \(Inspect-AI, lm-evaluation-harness, PyTorch) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 40 603.3 Td (runners\). Silent harness bugs routinely distort safety conclusions before a model is ever scored:) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 40 592.0999999999999 Td (un-sandboxed eval\(\)/shell=True host execution, held-out split contamination, missing canary GUIDs,) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 40 580.8999999999999 Td (fail-open except blocks, dropped refusal denominators, un-seeded sampling, raw prompt-injection) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 40 569.6999999999998 Td (interpolation into judge prompts, and live network access inside agent sandboxes.) Tj ET
+BT 0.07 0.13 0.24 rg /F2 10.6 Tf 40 551.9999999999998 Td (2. Working Open-Source Prototype Already Shipped \(v1.0.0, MIT License\)) Tj ET
+0.82 0.86 0.92 RG 0.6 w 40 547.9999999999998 m 572 547.9999999999998 l S
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 536.4999999999998 Td (- Python 3.10+ Stdlib AST Verifier \(python/safebench_ast_auditor.py\): parses real Python eval code via) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 525.2999999999997 Td (  ast.parse\(\), making analysis immune to # comments and triple-quoted docstrings by construction.) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 512.4999999999997 Td (- Stateless Edge MCP Server \(functions/mcp.js, lib/safebench_eval_analyzer.mjs\): 4 JSON-RPC 2.0 tools,) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 501.29999999999967 Td (  OASIS SARIF 2.1.0 CI output, strict no-script CSP, and 0 outbound network calls.) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 488.49999999999966 Td (- String-aware comment stripper covering JS/TS \(//, /* */\) and Python \(#, docstrings\) while keeping) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 477.29999999999967 Td (  string URLs intact; verified 0 false positives across comment traps.) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 464.49999999999966 Td (- Honest unit-fixture parity: 16/16 rules triggered on fixtures/vulnerable_safety_eval.py \(score=0\)) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 453.29999999999967 Td (  and 0/16 false positives on fixtures/hardened_safety_eval.py \(score=100\) across both runtimes.) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 440.49999999999966 Td (- Statistical Power & Canary Tool: exact Wilson 95% confidence intervals, approximate two-proportion) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 429.29999999999967 Td (  minimum detectable effect \(MDE\), and benchmark canary GUID leak checks.) Tj ET
+BT 0.07 0.13 0.24 rg /F2 10.6 Tf 40 411.99999999999966 Td (3. Empirical Validation Plan \(4 Months -- Real Public Eval Repos & Multi-Model Stress Runs\)) Tj ET
+0.82 0.86 0.92 RG 0.6 w 40 407.99999999999966 m 572 407.99999999999966 l S
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 396.49999999999966 Td (- Month 1: Integrate SafeBench AST checks with Inspect-AI and lm-evaluation-harness templates; scan) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 385.29999999999967 Td (  30+ real public safety evaluation repositories.) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 372.49999999999966 Td (- Month 2: Independent blinded reviewers audit flagged findings to measure real-world precision and) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 361.29999999999967 Td (  false-positive rates, tightening AST rules against benign evaluation idioms.) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 348.49999999999966 Td (- Month 3: Run multi-model empirical contamination, prompt-injection judge fragility, and sandbagging) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 337.29999999999967 Td (  stress tests across pinned API snapshots and 7B-70B open-weight models.) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 324.49999999999966 Td (- Month 4: Release open empirical audit dataset, reusable GitHub Action SARIF gate, and a practical) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 313.29999999999967 Td (  safety-eval hygiene guide for BlueDot AI safety project cohorts.) Tj ET
+BT 0.07 0.13 0.24 rg /F2 10.6 Tf 40 295.99999999999966 Td (4. Direct Project Expense Budget \($14,500 USD Total -- $0 Personal Salary / Stipend\)) Tj ET
+0.82 0.86 0.92 RG 0.6 w 40 291.99999999999966 m 572 291.99999999999966 l S
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 280.49999999999966 Td (- $5,200 -- Frontier & open-weight model evaluation API credits \(pinned snapshot multi-model) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 269.29999999999967 Td (  contamination, refusal-vs-capability, and judge prompt-injection runs\).) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 256.49999999999966 Td (- $4,300 -- On-demand cloud GPU compute \(7B-70B open-weight sandbagging and eval-awareness harness) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 245.29999999999967 Td (  stress runs inside reproducible airgapped containers\).) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 232.4999999999997 Td (- $3,500 -- Contracted independent AI safety reviewers \(blinded false-positive and severity audit) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 221.2999999999997 Td (  across 30+ public safety evaluation repositories\).) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 208.49999999999972 Td (- $1,500 -- Ephemeral airgapped CI sandbox runner credits, open benchmark dataset hosting, and BlueDot) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 197.29999999999973 Td (  cohort starter documentation.) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 40 184.49999999999974 Td (Budget compliance: 100% direct project expenses \($14,500 = exact multiple of $50; $0 personal stipend,) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 40 173.29999999999976 Td ($0 hardware purchases, $0 overhead; Vietnam-based solo PI eligible under Rapid Grants rules\).) Tj ET
+BT 0.07 0.13 0.24 rg /F2 10.6 Tf 40 155.59999999999977 Td (5. Reproducible Local Verification Commands \(Zero External Dependencies\)) Tj ET
+0.82 0.86 0.92 RG 0.6 w 40 151.59999999999977 m 572 151.59999999999977 l S
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 140.09999999999977 Td (- node scripts/safebench_cli.mjs --self-test && python3 -O -B -W error python/safebench_ast_auditor.py) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 128.89999999999978 Td (  --self-test) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 116.09999999999978 Td (- node --test tests/test_safebench_clean_public.mjs && python3 -O -B -W error -m unittest discover -s) Tj ET
+BT 0.14 0.18 0.24 rg /F1 8.6 Tf 46 104.89999999999978 Td (  tests -v) Tj ET
+0.82 0.86 0.92 RG 0.6 w 40 44 m 572 44 l S
+BT 0.36 0.44 0.56 rg /F1 8 Tf 40 30 Td (SafeBench-MCP v1.0.0 | MIT License | Author: Nguyen Quang Huy \(Vietnam\) | Pure-ASCII 1-Page Technical Brief) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+8605
+%%EOF
